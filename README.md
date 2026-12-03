@@ -4,9 +4,9 @@ Configurable Discord bot for regional tier testing, account linking, support tic
 
 Version 0.2.0 adds staff Leave of Absence requests, approval controls, timed roles, notifications, and quota exemptions.
 
-**Full package:** [Download the ZIP with compiled files and PDF setup guide](full-package/full-package.zip), or [read the PDF guide](docs/Full-Setup-Guide.pdf).
+[Download the compiled bot and setup guide from GitHub Releases](https://github.com/raincakecat/TierList-bot/releases/latest), or [read the PDF guide](docs/Full-Setup-Guide.pdf).
 
-**Status:** This repository contains the reusable bot source, examples, and setup guide. Supply your own server IDs and credentials. See `docs/STATUS.md` for feature and test coverage.
+Use your own server IDs and credentials. See [feature and test coverage](docs/STATUS.md).
 
 ## Install the ready-to-run ZIP
 
@@ -155,3 +155,85 @@ node --env-file-if-exists=.env scripts/publish-guides.mjs data/configs/other-mod
 ```
 
 Omit `--apply` for a preview. The publisher reuses suitable existing guide channels, pins a contents page, edits its own saved messages on updates and restricts channel visibility by role. Guide visibility does not grant command permissions. Its private channel/message manifest is saved under `data/guides/`; keep that directory with the host configuration, outside Git.
+
+## Commands
+
+Command availability depends on your server configuration and roles. See the [permissions guide](docs/COMMANDS.txt) for access rules.
+
+| Command | What it does |
+| --- | --- |
+| `/activity start` | Post a 24-hour activity notice |
+| `/add` | Add a member to this ticket |
+| `/addht3` | Add an eligible regional HT3 opponent |
+| `/addlt2` | Add an eligible regional LT2 opponent |
+| `/addtester` | Assign tester and staff roles |
+| `/allcdreset` | Reset everyone’s cooldown (Owner only) |
+| `/backup export` | Create an export on the bot host |
+| `/backup restore` | Preview a local backup restore |
+| `/backup transfer` | Transfer to an empty configured destination |
+| `/changeticket` | Change this ticket’s support type or testing route |
+| `/close` | Complete this testing ticket |
+| `/config reload` | Validate and reload the local file |
+| `/config validate` | Validate configuration and Discord resources |
+| `/configcooldown` | Set cooldowns for future completed tests |
+| `/configquota` | Set monthly tester quota or disable it |
+| `/cooldown` | Check your testing cooldowns privately |
+| `/deadline clear` | Clear the deadline |
+| `/deadline set` | Set or replace the deadline |
+| `/forceclose` | Close this support ticket without opener approval |
+| `/forceclosetickets` | Discontinue and archive all active tickets |
+| `/forceresetcooldowns` | Clear every player cooldown |
+| `/forceresult` | Force a rank assignment |
+| `/forcestopqueue` | Stop testers and clear a regional queue |
+| `/forcetest` | Open a test bypassing queue and cooldown |
+| `/format` | Post a fight result template |
+| `/health` | View private database, job and backup health |
+| `/ht2list add` | Add a member |
+| `/ht2list list` | View current members |
+| `/ht2list remove` | Remove a member |
+| `/ht3list add` | Add a member |
+| `/ht3list list` | View current members |
+| `/ht3list remove` | Remove a member |
+| `/leave` | Leave your active queue |
+| `/loa end` | End an active LOA as an LOA Admin |
+| `/loa status` | View a saved LOA |
+| `/lt1list add` | Add a member |
+| `/lt1list list` | View current members |
+| `/lt1list remove` | Remove a member |
+| `/lt2list add` | Add a member |
+| `/lt2list list` | View current members |
+| `/lt2list remove` | Remove a member |
+| `/maintenance` | Enable or disable maintenance |
+| `/maketestticket` | Register this channel as a testing ticket |
+| `/migrate` | Assign a migrated rank |
+| `/migration apply` | Review and confirm an import |
+| `/migration preview` | Preview a local import |
+| `/migration retry` | Retry failed saved import operations |
+| `/next` | Open the next queued test |
+| `/panels refresh` | Publish or refresh configured panels |
+| `/passeval` | Pass this ticket’s evaluation |
+| `/profile` | View a player profile |
+| `/purgehightests start` | Preview and confirm a saved high-test purge |
+| `/purgehightests status` | View the latest saved purge progress |
+| `/remove` | Remove an added participant |
+| `/rename` | Rename this ticket |
+| `/requestclose` | Ask the ticket opener to approve closure |
+| `/reset` | Reset one player, preserving restrictions and archives |
+| `/resetcooldown` | Clear one player cooldown |
+| `/restrict` | Restrict a Discord and Minecraft account pair |
+| `/set-ticket` | Register this existing channel as a ticket |
+| `/setcooldown` | Set a cooldown in days |
+| `/setup apply` | Review and confirm setup |
+| `/setup preview` | Preview setup changes |
+| `/setup wizard` | Open the private guided setup wizard |
+| `/skip` | Skip this test before evaluation |
+| `/start` | Start a testing session |
+| `/stats` | View completed tests for a tester |
+| `/stop` | End your testing session |
+| `/stoptester` | Remove tester role and active session |
+| `/testerlb` | View the testing leaderboard |
+| `/testerstats` | View tester quota statistics |
+| `/ticketclose` | Force close this support ticket and save its transcript |
+| `/unrestrict` | Remove an account pair restriction |
+| `/unverify` | Unlink an account without removing rank |
+| `/uuid` | Look up a Minecraft UUID |
